@@ -65,12 +65,26 @@ details .in{padding:0 16px 12px;font-size:15px;columns:2;column-gap:28px}
 details .in p,details .in ul{break-inside:avoid}
 details.contract .in{columns:1;font-size:14px;color:#333}
 details.contract h4{margin:12px 0 4px;font-size:15px}
-h4.sec{text-align:center;margin:18px 0 8px;font-size:17px}
+.card details{box-shadow:none;border:1px solid #eadcd9;margin:6px 0 4px}
+.card details .in{columns:1}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 .step{background:#fff;border-radius:8px;padding:14px 16px;box-shadow:0 1px 5px rgba(0,0,0,.08)}
 .step b{display:block;margin-bottom:4px}
+
+.reviews{max-width:760px;margin:0 auto}
+.review{margin:0 0 14px;background:#fff;border-radius:8px;padding:16px 18px 16px 22px;box-shadow:0 1px 5px rgba(0,0,0,.08);border-left:4px solid var(--red);font-style:italic;font-size:15px}
+details.more{background:none;box-shadow:none;border-radius:0;margin:0}
+details.more>summary{display:block;width:max-content;margin:0 auto 14px;padding:10px 24px;color:#fff;cursor:pointer}
+details.more>summary::after{content:none}
+details.more[open]>summary{background:#fff;color:var(--red);border:2px solid var(--red);padding:8px 22px}
+details.more .t-less,details.more[open] .t-more{display:none}
+details.more[open] .t-less{display:inline}
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:14px}
+.edu-grid a{display:block;background:#fff;border-radius:8px;padding:8px;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+.edu-grid img{width:100%;height:auto;display:block;border-radius:4px}
+.edu-wrap{max-width:900px;margin:0 auto}
 
 /* contacts */
 .contacts{text-align:center}
@@ -88,7 +102,7 @@ footer{text-align:center;font-size:13px;color:#777;padding:16px}
   section{padding:32px 0}
   h2{font-size:24px}
   .hero h1{font-size:28px}.hero p{font-size:16px}
-  .about{grid-template-columns:1fr}.about img{min-height:200px;max-height:260px}
+  .about{grid-template-columns:1fr}.about img{height:auto;min-height:0;max-height:none;object-fit:contain}
   .about div{padding:20px}
   details .in{columns:1}
   nav .cta{display:none}
@@ -104,6 +118,8 @@ footer{text-align:center;font-size:13px;color:#777;padding:16px}
     <a href="#teens">Подросткам</a>
     <a href="#adults">Взрослым</a>
     <a href="#terms">Условия</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#education">Образование</a>
     <a href="#contacts">Контакты</a>
     <a href="#contract">Договор</a>
     <a class="cta" href="https://t.me/Proforientolog_1" target="_blank" rel="noopener">Задать вопрос</a>
@@ -166,6 +182,30 @@ footer{text-align:center;font-size:13px;color:#777;padding:16px}
         <div class="meta">9–10 классы · 2 встречи по 2 часа</div>
         <p>Когда надо выбрать профессию, профиль обучения и предметы для экзаменов.</p>
         <p><b>Что делаем:</b> портрет личности, сильные/слабые стороны, потребности в работе, предназначение, ценности, мотивация, анализ профессий, индивидуальная карта личности, выбор профессии и траектории поступления. Письменный отчет для родителей.</p>
+        <details>
+          <summary>Содержание программы</summary>
+          <div class="in">
+            <ul>
+              <li>Знакомство, определение запроса</li>
+              <li>Упражнение «Идеальное расписание»</li>
+              <li>Описание увлечений, хобби</li>
+              <li>Упражнение «Жизнь мечты»</li>
+              <li>Упражнение «Хочу, могу, хвалят»</li>
+              <li>Типы талантов, определение внутриличностных талантов</li>
+              <li>Д/з: тест на психотип, тест на мотивы в работе</li>
+              <li>Упражнение «5 жизней»</li>
+              <li>Выявление потребностей в работе</li>
+              <li>Игра «ПрофГид»</li>
+              <li>Заполнение индивидуальной карты личности</li>
+            </ul>
+            <p><b>Результат:</b></p>
+            <ul>
+              <li>понимание своих сильных сторон, личных особенностей, потребностей в работе</li>
+              <li>умение анализировать, какая профессия подходит, а какая — нет</li>
+              <li>выбор профессии, направления развития</li>
+            </ul>
+          </div>
+        </details>
         <div class="price">480 б. р.</div>
       </div>
       <div class="card">
@@ -174,6 +214,38 @@ footer{text-align:center;font-size:13px;color:#777;padding:16px}
         <p>Выбор профессии, вектор развития, учебное заведение и план действий.</p>
         <p><b>Что делаем:</b> после выбора профессии изучаем рынок профессий и вакансий (требования, зарплата, условия), ставим личную цель, определяем шаги: баллы на экзаменах, вузы (варианты 1, 2, 3 и запасной колледж), первая работа, карьерный рост.</p>
         <p><b>Бонус:</b> личная консультация для родителей (около 1 часа).</p>
+        <details>
+          <summary>Содержание программы</summary>
+          <div class="in">
+            <ul>
+              <li>Знакомство, определение запроса</li>
+              <li>Упражнения «Идеальное расписание», «Жизнь мечты», «Хочу, могу, хвалят»</li>
+              <li>Описание увлечений, хобби</li>
+              <li>Типы талантов, внутриличностные таланты</li>
+              <li>Д/з: тест на психотип, тест на мотивы в работе</li>
+              <li>Упражнение «5 жизней»</li>
+              <li>Выявление потребностей в работе</li>
+              <li>Игра «ПрофГид»</li>
+              <li>Д/з: анализ профессий на соответствие условиям работы</li>
+              <li>Заполнение индивидуальной карты личности</li>
+              <li>Логический и интуитивный выбор профессии</li>
+              <li>Упражнение «Журналист»</li>
+              <li>Постановка личной цели в карьере</li>
+              <li>Проверка цели по системе ДИСКО</li>
+              <li>Пошаговый план реализации цели</li>
+              <li>Матрица выбора учебного заведения</li>
+              <li>Ресурсы для достижения цели</li>
+            </ul>
+            <p><b>Результат:</b></p>
+            <ul>
+              <li>выбор профессии</li>
+              <li>проверка на логическое и интуитивное соответствие</li>
+              <li>постановка конечной цели обучения и развития</li>
+              <li>карьерная стратегия, пошаговый план реализации</li>
+              <li>помощь в выборе и анализе вуза</li>
+            </ul>
+          </div>
+        </details>
         <div class="price">720 б. р.</div>
       </div>
       <div class="card">
@@ -181,6 +253,28 @@ footer{text-align:center;font-size:13px;color:#777;padding:16px}
         <div class="meta">1 встреча, 2 часа</div>
         <p>Для тех, кто уже выбрал профессию и предметы, но не знает, как выбрать учебное заведение и что делать после вуза. Подойдет и студентам, которые хотят бросить вуз.</p>
         <p><b>Что делаем:</b> ценности и мотивы выбора (проективные техники), личная цель, шаги по ее достижению, структурирование вариантов.</p>
+        <details>
+          <summary>Содержание программы</summary>
+          <div class="in">
+            <ul>
+              <li>Знакомство, уточнение запроса</li>
+              <li>Определение профессии и мотивов выбора</li>
+              <li>Упражнение «Журналист»</li>
+              <li>Постановка личной цели в карьере</li>
+              <li>Проверка цели по системе ДИСКО</li>
+              <li>Пошаговый план реализации цели</li>
+              <li>Матрица выбора учебного заведения</li>
+              <li>Ресурсы для достижения цели</li>
+            </ul>
+            <p><b>Результат:</b></p>
+            <ul>
+              <li>постановка цели карьерного развития</li>
+              <li>проверка цели на соответствие критериям достижения</li>
+              <li>карьерная стратегия, пошаговый план реализации</li>
+              <li>помощь в выборе и анализе вуза</li>
+            </ul>
+          </div>
+        </details>
         <div class="price">300 б. р.</div>
       </div>
       <div class="card">
@@ -192,85 +286,6 @@ footer{text-align:center;font-size:13px;color:#777;padding:16px}
       </div>
     </div>
 
-    <h4 class="sec">Содержание программ</h4>
-    <details>
-      <summary>Профориентация</summary>
-      <div class="in">
-        <ul>
-          <li>Знакомство, определение запроса</li>
-          <li>Упражнение «Идеальное расписание»</li>
-          <li>Описание увлечений, хобби</li>
-          <li>Упражнение «Жизнь мечты»</li>
-          <li>Упражнение «Хочу, могу, хвалят»</li>
-          <li>Типы талантов, определение внутриличностных талантов</li>
-          <li>Д/з: тест на психотип, тест на мотивы в работе</li>
-          <li>Упражнение «5 жизней»</li>
-          <li>Выявление потребностей в работе</li>
-          <li>Игра «ПрофГид»</li>
-          <li>Заполнение индивидуальной карты личности</li>
-        </ul>
-        <p><b>Результат:</b></p>
-        <ul>
-          <li>понимание своих сильных сторон, личных особенностей, потребностей в работе</li>
-          <li>умение анализировать, какая профессия подходит, а какая — нет</li>
-          <li>выбор профессии, направления развития</li>
-        </ul>
-      </div>
-    </details>
-    <details>
-      <summary>Профориентация + карьерная стратегия</summary>
-      <div class="in">
-        <ul>
-          <li>Знакомство, определение запроса</li>
-          <li>Упражнения «Идеальное расписание», «Жизнь мечты», «Хочу, могу, хвалят»</li>
-          <li>Описание увлечений, хобби</li>
-          <li>Типы талантов, внутриличностные таланты</li>
-          <li>Д/з: тест на психотип, тест на мотивы в работе</li>
-          <li>Упражнение «5 жизней»</li>
-          <li>Выявление потребностей в работе</li>
-          <li>Игра «ПрофГид»</li>
-          <li>Д/з: анализ профессий на соответствие условиям работы</li>
-          <li>Заполнение индивидуальной карты личности</li>
-          <li>Логический и интуитивный выбор профессии</li>
-          <li>Упражнение «Журналист»</li>
-          <li>Постановка личной цели в карьере</li>
-          <li>Проверка цели по системе ДИСКО</li>
-          <li>Пошаговый план реализации цели</li>
-          <li>Матрица выбора учебного заведения</li>
-          <li>Ресурсы для достижения цели</li>
-        </ul>
-        <p><b>Результат:</b></p>
-        <ul>
-          <li>выбор профессии</li>
-          <li>проверка на логическое и интуитивное соответствие</li>
-          <li>постановка конечной цели обучения и развития</li>
-          <li>карьерная стратегия, пошаговый план реализации</li>
-          <li>помощь в выборе и анализе вуза</li>
-        </ul>
-      </div>
-    </details>
-    <details>
-      <summary>Карьерная стратегия</summary>
-      <div class="in">
-        <ul>
-          <li>Знакомство, уточнение запроса</li>
-          <li>Определение профессии и мотивов выбора</li>
-          <li>Упражнение «Журналист»</li>
-          <li>Постановка личной цели в карьере</li>
-          <li>Проверка цели по системе ДИСКО</li>
-          <li>Пошаговый план реализации цели</li>
-          <li>Матрица выбора учебного заведения</li>
-          <li>Ресурсы для достижения цели</li>
-        </ul>
-        <p><b>Результат:</b></p>
-        <ul>
-          <li>постановка цели карьерного развития</li>
-          <li>проверка цели на соответствие критериям достижения</li>
-          <li>карьерная стратегия, пошаговый план реализации</li>
-          <li>помощь в выборе и анализе вуза</li>
-        </ul>
-      </div>
-    </details>
   </div>
 </section>
 
@@ -314,13 +329,43 @@ footer{text-align:center;font-size:13px;color:#777;padding:16px}
   </div>
 </section>
 
+<section id="reviews" class="alt">
+  <div class="wrap">
+    <h2>Отзывы</h2>
+    <div class="reviews">
+      <blockquote class="review">Здравствуйте! Хочу сказать огромное спасибо за вашу работу! Это действительно, когда один разговор меняет человека. Мы сейчас ищем репетитора или курсы по английскому и математике, причем Артем хочет заниматься даже летом. И нам стало более понятно, на что больше обращать внимание. Еще раз огромное спасибо.</blockquote>
+      <details class="more">
+        <summary class="btn"><span class="t-more">Показать больше</span><span class="t-less">Скрыть</span></summary>
+        <blockquote class="review">Хочу выразить большую признательность за консультацию. Ваша встреча очень повлияла на Антона, он в восторге. Мне тоже было очень важно услышать мнение со стороны. Консультация дала больше уверенности в своих силах, понимание, куда двигаться и что делать. Буду рекомендовать вас своим знакомым.</blockquote>
+        <blockquote class="review">Добрый вечер, Ольга, вы просили рассказать о впечатлениях о консультации. Я очень рада, что мы к вам обратились. Когда нет определенности, очень трудно сделать выбор вуза. Мы видели, что ребенок общительный, но не знали в какую профессию это лучше направить. Когда есть цель и понимание действий, уже намного спокойнее. Еще раз большое спасибо.</blockquote>
+        <blockquote class="review">Ольга, благодарим Вас от всей нашей семьи за проведенную работу!!! Отмечаем Ваш профессионализм, умение войти в доверительные и конструктивные отношения с нашими детьми! Самое главное, Вы помогли обозначить направления в дальнейшем поступлении и развитии. Буду с удовольствием Вас рекомендовать. 👍</blockquote>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Образование</h2>
+    <div class="edu-wrap">
+      <details class="more">
+        <summary class="btn"><span class="t-more">Показать</span><span class="t-less">Скрыть</span></summary>
+        <div class="edu-grid">
+          <a href="img/education-1.jpg" target="_blank" rel="noopener"><img src="img/education-1.jpg" alt="Документ об образовании 1" loading="lazy"></a>
+          <a href="img/education-2.jpg" target="_blank" rel="noopener"><img src="img/education-2.jpg" alt="Документ об образовании 2" loading="lazy"></a>
+          <a href="img/education-3.jpg" target="_blank" rel="noopener"><img src="img/education-3.jpg" alt="Документ об образовании 3" loading="lazy"></a>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
 <section id="contacts" class="alt">
   <div class="wrap contacts">
     <h2>Контакты</h2>
     <div class="big">+375 29 688-97-26<br>olgakuzovleva22@gmail.com</div>
     <div class="social">
       <a href="https://t.me/Proforientolog_1" target="_blank" rel="noopener">Telegram</a>
-      <a href="viber://chat?number=%2B375296889726">Viber</a>
       <a href="https://wa.me/375296889726" target="_blank" rel="noopener">WhatsApp</a>
       <a href="https://www.instagram.com/proforientolog_1" target="_blank" rel="noopener">Instagram</a>
     </div>
