@@ -1,52 +1,422 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Portfolio of Evgeni Kuzovlev</title>
-<link href="css/style.css" rel="stylesheet" type="text/css">
-</head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ольга Кузовлева / Профориентолог</title>
+<meta property="og:title" content="Ольга Кузовлева / Профориентолог">
+<meta property="og:type" content="website">
+<style>
+:root{--red:#cc1d23;--bg:#fffafa;--soft:#f5e9e7;--text:#1b1b1b;--nav:52px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 8px)}
+body{margin:0;font:16px/1.5 Arial,Helvetica,sans-serif;color:var(--text);background:var(--bg)}
+a{color:var(--red)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:44px 0}
+section.alt{background:var(--soft)}
+h2{font-size:28px;line-height:1.2;color:var(--red);margin:0 0 18px;text-align:center}
+h3{font-size:19px;line-height:1.25;color:var(--red);margin:0 0 6px}
+p{margin:0 0 10px}
+ul{margin:0 0 10px;padding-left:20px}
+li{margin-bottom:3px}
 
+/* nav */
+nav{position:sticky;top:0;z-index:10;height:var(--nav);background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.12)}
+nav .wrap{display:flex;align-items:center;gap:4px;height:100%;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--text);padding:8px 12px;border-radius:20px;font-size:15px;white-space:nowrap}
+nav a:hover{background:var(--soft)}
+nav a.active{background:var(--red);color:#fff}
+nav .cta{margin-left:auto;background:var(--red);color:#fff}
+
+/* hero */
+.hero{min-height:56vh;display:flex;align-items:flex-end;text-align:center;color:#fff;
+  background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),url(img/hero.jpg) center/cover,#3a2a2a;padding:60px 0 36px}
+.hero h1{font-size:38px;line-height:1.15;margin:0 0 10px}
+.hero p{font-size:19px;margin:0 0 18px}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;padding:10px 24px;border-radius:30px;font-weight:700}
+.btn.light{background:#fff;color:var(--red)}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:6px;overflow:hidden;background:var(--red);color:#fff}
+.about img{width:100%;height:100%;min-height:260px;object-fit:cover;display:block}
+.about div{padding:26px 30px}
+.about h2{color:#fff;text-align:left;margin-bottom:12px}
+.about hr{border:0;border-top:1px solid rgba(255,255,255,.6);margin:0 0 14px}
+.about .noimg{display:none}
+
+/* cards / prices */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border-radius:8px;padding:16px 18px;box-shadow:0 1px 5px rgba(0,0,0,.08);display:flex;flex-direction:column}
+.card .meta{font-size:14px;color:#666;margin-bottom:6px}
+.card .price{margin-top:auto;padding-top:8px;font-weight:700;font-size:20px}
+.card small{display:block;color:#555}
+.sub{text-align:center;color:#555;margin:-8px 0 18px;font-size:15px}
+.group{margin-top:14px}
+
+/* accordions */
+details{background:#fff;border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,.08);margin-bottom:8px}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;color:var(--red);list-style:none;position:relative;padding-right:40px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:16px;top:8px;font-size:22px;font-weight:400}
+details[open]>summary::after{content:"–"}
+details .in{padding:0 16px 12px;font-size:15px;columns:2;column-gap:28px}
+details .in p,details .in ul{break-inside:avoid}
+details.contract .in{columns:1;font-size:14px;color:#333}
+details.contract h4{margin:12px 0 4px;font-size:15px}
+h4.sec{text-align:center;margin:18px 0 8px;font-size:17px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.step{background:#fff;border-radius:8px;padding:14px 16px;box-shadow:0 1px 5px rgba(0,0,0,.08)}
+.step b{display:block;margin-bottom:4px}
+
+/* contacts */
+.contacts{text-align:center}
+.contacts .big{font-size:20px;font-weight:700;line-height:1.5}
+.contacts .req{font-size:14px;color:#444;max-width:640px;margin:12px auto}
+.social{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.social a{border:2px solid var(--red);border-radius:30px;padding:6px 16px;text-decoration:none;font-weight:700;font-size:15px}
+.social a:hover{background:var(--red);color:#fff}
+
+footer{text-align:center;font-size:13px;color:#777;padding:16px}
+.top{position:fixed;right:16px;bottom:16px;width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:20px;opacity:0;pointer-events:none;transition:opacity .2s}
+.top.show{opacity:1;pointer-events:auto}
+
+@media(max-width:760px){
+  section{padding:32px 0}
+  h2{font-size:24px}
+  .hero h1{font-size:28px}.hero p{font-size:16px}
+  .about{grid-template-columns:1fr}.about img{min-height:200px;max-height:260px}
+  .about div{padding:20px}
+  details .in{columns:1}
+  nav .cta{display:none}
+}
+</style>
+</head>
 <body>
-<header>
-	<img class="avatar" src="images/IbEW1diN8vc.jpg">
-	<h1>EVGENI KUZOVLEV</h1>
+
+<nav aria-label="Навигация по странице">
+  <div class="wrap">
+    <a href="#about">Обо мне</a>
+    <a href="#for-whom">Кому полезна</a>
+    <a href="#teens">Подросткам</a>
+    <a href="#adults">Взрослым</a>
+    <a href="#terms">Условия</a>
+    <a href="#contacts">Контакты</a>
+    <a href="#contract">Договор</a>
+    <a class="cta" href="https://t.me/Proforientolog_1" target="_blank" rel="noopener">Задать вопрос</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Профориентолог Кузовлева Ольга</h1>
+    <p>Профориентационное консультирование для подростков и взрослых</p>
+    <a class="btn light" href="#teens">Программы и цены</a>
+  </div>
 </header>
-<main>
+
+<section id="about">
+  <div class="wrap">
     <div class="about">
-    	<h2>ABOUT ME</h2>
-    	<p>I'm a student of Belarusian State University of Informatics and Radioelectronics. I've been studying on Faculty of Computer Systems and Networks for 3 years.</p>	
+      <img src="img/about.jpg" alt="Ольга Кузовлева" onerror="this.className='noimg'">
+      <div>
+        <h2>Обо мне</h2>
+        <hr>
+        <p>Привет! Меня зовут Кузовлева Ольга.</p>
+        <p>Я — профориентолог. Помогаю взрослым и подросткам определиться с профессией на основе личных талантов.</p>
+        <p>Высшее образование педагога и профориентолога. 4 года практики, более 500 клиентов. Отработанная методика, подтвержденная опытом.</p>
+        <p>Провожу индивидуальные и групповые консультации.</p>
+        <p style="margin:0">Работаю онлайн и в г. Минске.</p>
+      </div>
     </div>
-    <div class="interests">
-    	<h2>INTERESTS</h2>
-    	<p></p>	
+  </div>
+</section>
+
+<section id="for-whom" class="alt">
+  <div class="wrap">
+    <h2>Кому я буду полезна</h2>
+    <ul style="max-width:760px;margin:0 auto 18px">
+      <li>Подросткам, которые стоят на пороге взрослой жизни и ищут свой путь.</li>
+      <li>Студентам, которые хотят выбрать специализацию и найти первое место работы.</li>
+      <li>Молодым специалистам, которые столкнулись с реальностью профессии и разочаровались в ней.</li>
+      <li>Мамам после декретного отпуска, когда не хочется возвращаться на прежнее место работы.</li>
+      <li>Людям, которые неудовлетворены своей профессиональной деятельностью, и понимают, что могут больше.</li>
+    </ul>
+    <p style="text-align:center"><a class="btn" href="https://t.me/Proforientolog_1" target="_blank" rel="noopener">Задать мне вопрос</a></p>
+  </div>
+</section>
+
+<section id="teens">
+  <div class="wrap">
+    <h2>Программы по профориентации для подростков</h2>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Направление развития</h3>
+        <div class="meta">8–9 классы · 1 встреча, 2 часа</div>
+        <p>Определить, в каком направлении развиваться и какие профессии можно рассматривать.</p>
+        <p><b>Что делаем:</b> тесты и анкета, сильные/слабые стороны, потенциал к обучению и развитию, подходящие задачи и профессиональные сферы, какие вузы/колледжи изучать. Письменный отчет для родителей.</p>
+        <div class="price">300 б. р.</div>
+      </div>
+      <div class="card">
+        <h3>Профориентация</h3>
+        <div class="meta">9–10 классы · 2 встречи по 2 часа</div>
+        <p>Когда надо выбрать профессию, профиль обучения и предметы для экзаменов.</p>
+        <p><b>Что делаем:</b> портрет личности, сильные/слабые стороны, потребности в работе, предназначение, ценности, мотивация, анализ профессий, индивидуальная карта личности, выбор профессии и траектории поступления. Письменный отчет для родителей.</p>
+        <div class="price">480 б. р.</div>
+      </div>
+      <div class="card">
+        <h3>Профориентация + карьерная стратегия</h3>
+        <div class="meta">9–11 классы · 3 встречи по 2 часа · оптимальная программа</div>
+        <p>Выбор профессии, вектор развития, учебное заведение и план действий.</p>
+        <p><b>Что делаем:</b> после выбора профессии изучаем рынок профессий и вакансий (требования, зарплата, условия), ставим личную цель, определяем шаги: баллы на экзаменах, вузы (варианты 1, 2, 3 и запасной колледж), первая работа, карьерный рост.</p>
+        <p><b>Бонус:</b> личная консультация для родителей (около 1 часа).</p>
+        <div class="price">720 б. р.</div>
+      </div>
+      <div class="card">
+        <h3>Карьерная стратегия</h3>
+        <div class="meta">1 встреча, 2 часа</div>
+        <p>Для тех, кто уже выбрал профессию и предметы, но не знает, как выбрать учебное заведение и что делать после вуза. Подойдет и студентам, которые хотят бросить вуз.</p>
+        <p><b>Что делаем:</b> ценности и мотивы выбора (проективные техники), личная цель, шаги по ее достижению, структурирование вариантов.</p>
+        <div class="price">300 б. р.</div>
+      </div>
+      <div class="card">
+        <h3>Групповая консультация</h3>
+        <div class="meta">8–10 классы · 3 встречи по 1,5–2 часа · малые группы по записи</div>
+        <p>На двух общих онлайн-встречах проходим программу «Профориентация», третья встреча — индивидуально с каждым: стратегия поступления и выбор учебного заведения.</p>
+        <p>Обратной связи для родителей нет.</p>
+        <div class="price">300 б. р.</div>
+      </div>
     </div>
-    <div class="links">
-    	<h2>LINKS</h2>
-    	<ul>
-        	<li><a href="https://github.com/JenyaKuzya" target="_blank">Github</a></li>
-            <li>PadawansTasks: 
-            <a href="https://github.com/JenyaKuzya/FancyCalc" target="_blank">FancyCalc</a>, 
-            <a href="https://github.com/JenyaKuzya/PadawansTask1" target="_blank">Task1</a>, 
-            <a href="https://github.com/JenyaKuzya/PadawansTask2" target="_blank">Task2</a>, 
-            <a href="https://github.com/JenyaKuzya/PadawansTask3" target="_blank">Task3</a>, 
-            <a href="https://github.com/JenyaKuzya/PadawansTask4" target="_blank">Task4</a>, 
-            <a href="https://github.com/JenyaKuzya/PadawansTask5" target="_blank">Task5</a>, 
-            <a href="https://github.com/JenyaKuzya/PadawansTask6" target="_blank">Task6</a>, 
-            <a href="https://github.com/JenyaKuzya/PadawansTask7" target="_blank">Task7</a>, 
-            <a href="https://github.com/JenyaKuzya/PadawansTask8" target="_blank">Task8</a>, 
-            <a href="https://github.com/JenyaKuzya/PadawansTask9" target="_blank">Task9</a>, 
-            <a href="https://github.com/JenyaKuzya/PadawansTask10" target="_blank">Task10</a>, 
-            <a href="https://github.com/JenyaKuzya/PadawansTask11" target="_blank">Task11</a>, 
-            <a href="https://github.com/JenyaKuzya/PadawansTask12" target="_blank">Task12</a>,
-            <a href="https://github.com/JenyaKuzya/PadawansTask13" target="_blank">Task13</a>,
-            <a href="https://github.com/JenyaKuzya/PadawansTask15" target="_blank">Task15</a>.
-            </li>
-            <li><a href="https://www.codewars.com/users/Windmund" target="_blank">Codewars</a></li>
-            <li><a href="https://github.com/JenyaKuzya/CrossAndZeroGame" target="_blank">Tic-Tac-Toe</a></li>
-			<li><a href="https://github.com/JenyaKuzya/Fibonacci" target="_blank">Fibonacci</a></li>
-			<li><a href="https://github.com/JenyaKuzya/Manipulate-URL-Parameters" target="_blank">Manipulate-URL-Parameters</a></li>
-        </ul>	
+
+    <h4 class="sec">Содержание программ</h4>
+    <details>
+      <summary>Профориентация</summary>
+      <div class="in">
+        <ul>
+          <li>Знакомство, определение запроса</li>
+          <li>Упражнение «Идеальное расписание»</li>
+          <li>Описание увлечений, хобби</li>
+          <li>Упражнение «Жизнь мечты»</li>
+          <li>Упражнение «Хочу, могу, хвалят»</li>
+          <li>Типы талантов, определение внутриличностных талантов</li>
+          <li>Д/з: тест на психотип, тест на мотивы в работе</li>
+          <li>Упражнение «5 жизней»</li>
+          <li>Выявление потребностей в работе</li>
+          <li>Игра «ПрофГид»</li>
+          <li>Заполнение индивидуальной карты личности</li>
+        </ul>
+        <p><b>Результат:</b></p>
+        <ul>
+          <li>понимание своих сильных сторон, личных особенностей, потребностей в работе</li>
+          <li>умение анализировать, какая профессия подходит, а какая — нет</li>
+          <li>выбор профессии, направления развития</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>Профориентация + карьерная стратегия</summary>
+      <div class="in">
+        <ul>
+          <li>Знакомство, определение запроса</li>
+          <li>Упражнения «Идеальное расписание», «Жизнь мечты», «Хочу, могу, хвалят»</li>
+          <li>Описание увлечений, хобби</li>
+          <li>Типы талантов, внутриличностные таланты</li>
+          <li>Д/з: тест на психотип, тест на мотивы в работе</li>
+          <li>Упражнение «5 жизней»</li>
+          <li>Выявление потребностей в работе</li>
+          <li>Игра «ПрофГид»</li>
+          <li>Д/з: анализ профессий на соответствие условиям работы</li>
+          <li>Заполнение индивидуальной карты личности</li>
+          <li>Логический и интуитивный выбор профессии</li>
+          <li>Упражнение «Журналист»</li>
+          <li>Постановка личной цели в карьере</li>
+          <li>Проверка цели по системе ДИСКО</li>
+          <li>Пошаговый план реализации цели</li>
+          <li>Матрица выбора учебного заведения</li>
+          <li>Ресурсы для достижения цели</li>
+        </ul>
+        <p><b>Результат:</b></p>
+        <ul>
+          <li>выбор профессии</li>
+          <li>проверка на логическое и интуитивное соответствие</li>
+          <li>постановка конечной цели обучения и развития</li>
+          <li>карьерная стратегия, пошаговый план реализации</li>
+          <li>помощь в выборе и анализе вуза</li>
+        </ul>
+      </div>
+    </details>
+    <details>
+      <summary>Карьерная стратегия</summary>
+      <div class="in">
+        <ul>
+          <li>Знакомство, уточнение запроса</li>
+          <li>Определение профессии и мотивов выбора</li>
+          <li>Упражнение «Журналист»</li>
+          <li>Постановка личной цели в карьере</li>
+          <li>Проверка цели по системе ДИСКО</li>
+          <li>Пошаговый план реализации цели</li>
+          <li>Матрица выбора учебного заведения</li>
+          <li>Ресурсы для достижения цели</li>
+        </ul>
+        <p><b>Результат:</b></p>
+        <ul>
+          <li>постановка цели карьерного развития</li>
+          <li>проверка цели на соответствие критериям достижения</li>
+          <li>карьерная стратегия, пошаговый план реализации</li>
+          <li>помощь в выборе и анализе вуза</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section id="adults" class="alt">
+  <div class="wrap">
+    <h2>Программы по профориентации для взрослых</h2>
+    <p class="sub">Со взрослыми проводим предварительную беседу для уточнения запроса и подбора программы.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Предназначение</h3>
+        <div class="meta">1 встреча, 2–3 часа</div>
+        <p>Поможет разобраться в себе, понять «про что я», оценить сильные/слабые стороны, понять, какой вид деятельности подходит, а какой — нет.</p>
+        <div class="price">300 б. р.</div>
+      </div>
+      <div class="card">
+        <h3>Профориентация</h3>
+        <div class="meta">3 встречи по 2 часа</div>
+        <p>Три блока: 1) описание личности; 2) понимание потребностей в работе, анализ профессий и рынка труда; 3) постановка цели и карьерная стратегия.</p>
+        <div class="price">690 б. р.</div>
+      </div>
+      <div class="card">
+        <h3>Карьерная стратегия</h3>
+        <div class="meta">1 встреча, 2–3 часа</div>
+        <p>Анализ текущей ситуации, постановка цели, разработка шагов по ее достижению.</p>
+        <div class="price">300 б. р.</div>
+      </div>
     </div>
-</main>
+    <p style="text-align:center;margin-top:16px"><b>Для записи пишите в любой мессенджер или звоните.</b></p>
+  </div>
+</section>
+
+<section id="terms">
+  <div class="wrap">
+    <h2>Условия сотрудничества</h2>
+    <p class="sub">Договор об оказании услуг размещен <a href="#contract">ниже</a>.</p>
+    <div class="steps">
+      <div class="step"><b>Согласование даты и времени</b>Чтобы согласовать дату и время консультации, напишите в любой мессенджер или звоните +375 29 688-97-26.</div>
+      <div class="step"><b>Обратная связь для родителей</b>Перед консультацией встречаемся с родителями и подростком, выясняем запрос, ожидания и формат работы. Консультация проводится только с подростком. Письменный отчет для родителей о проделанной работе. При прохождении программы «Профориентация + карьерная стратегия» — личная консультация для родителей. По запросу и за дополнительную плату личную консультацию можно получить после любой формы профориентации.</div>
+      <div class="step"><b>Рабочие материалы</b>На консультации работаем в подготовленных рабочих материалах, где записываем результаты всех упражнений. Они остаются у подростка, к ним можно вернуться и уточнить нужные моменты.</div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts" class="alt">
+  <div class="wrap contacts">
+    <h2>Контакты</h2>
+    <div class="big">+375 29 688-97-26<br>olgakuzovleva22@gmail.com</div>
+    <div class="social">
+      <a href="https://t.me/Proforientolog_1" target="_blank" rel="noopener">Telegram</a>
+      <a href="viber://chat?number=%2B375296889726">Viber</a>
+      <a href="https://wa.me/375296889726" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/proforientolog_1" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <div class="req">
+      Кузовлева Ольга Эрнстовна (самозанятая)<br>
+      УНП АВ6159133, зарегистрирован 104 Инспекцией Министерства по налогам и сборам Республики Беларусь по Московскому району 31.08.2023<br>
+      2200116, РБ, г. Минск, пр-т г-ты Правда, 22-40<br>
+      р/с BY35 OLMP 3014 0900 0003 0236 5355
+    </div>
+  </div>
+</section>
+
+<section id="contract">
+  <div class="wrap">
+    <details class="contract">
+      <summary>ДОГОВОР публичной оферты на оказание консультационных услуг</summary>
+      <div class="in">
+        <p>Настоящий Публичный договор (далее — Договор) определяет порядок оказания консультационных услуг по учебным дисциплинам гуманитарного профиля между самозанятой Кузовлевой Ольгой Эрнстовной, действующем на основании извещения о присвоении номера плательщика-физического лица (УНП АВ6159133), далее именуемым Исполнитель, и Заказчиком Услуг, принявшим публичное предложение (оферту) о заключении настоящего Договора.</p>
+
+        <h4>1. Определения, используемые в настоящем договоре</h4>
+        <p>1.1. В целях настоящей оферты нижеприведенные термины и определения используются в следующем их значении:<br>
+        1.2. Договор — соглашение между Заказчиком и Исполнителем на оказание консультационных услуг, который заключается посредством акцепта оферты.<br>
+        1.3. Услуги — консультирование по учебным дисциплинам гуманитарного профиля (далее — Услуги).<br>
+        1.4. Оферта — настоящий документ, публичный договор. Публикация (размещение) текста публичного договора на данном сайте является публичным предложением (офертой), адресованным широкому кругу лиц с целью оказания определенных видов услуг (п.2. ст.407 Гражданского кодекса Республики Беларусь).<br>
+        1.5. Акцепт оферты — полное и безоговорочное принятие Оферты путем осуществления действий, указанных в п.п. 5.2. пункта 5 настоящего Договора. Акцепт оферты является фактом заключения Договора между Заказчиком и Исполнителем (п.1 ст.403 Гражданского кодекса Республики Беларусь).<br>
+        1.6. Заказчик — лицо, осуществившее оплату оферты и являющееся потребителем Консультационных услуг по заключенному Договору.</p>
+
+        <h4>2. Предмет договора</h4>
+        <p>2.1. Исполнитель принимает на себя обязательство на возмездной основе единовременно оказать Услуги Заказчику.<br>
+        2.2. Исполнитель оставляет за собой право вносить изменения в настоящий Договор, в связи с чем, Заказчик обязуется перед получением услуг ознакомиться с актуальной версией Договора и иной информацией.</p>
+
+        <h4>3. Оплата оферты и заключение договора</h4>
+        <p>3.1. Настоящий Договор является публичным договором (ст.396 Гражданского кодекса Республики Беларусь), в соответствии с которым Исполнитель берет на себя обязательство по оказанию Услуг обратившимся к нему физическим лицам (далее — Заказчики, Заказчик).<br>
+        3.2. Размещение текста настоящего Договора на сайте Исполнителя и является публичным предложением (офертой) Исполнителя заключить настоящий Договор на предлагаемых условиях (п.2. ст.407 Гражданского кодекса Республики Беларусь). Настоящая оферта не ограничена сроками для ее акцепта.<br>
+        3.3. Заключение настоящего Договора производится путем присоединения Заказчика к настоящему Договору в целом, без каких-либо условий, изъятий и оговорок (ст.398 Гражданского кодекса Республики Беларусь).<br>
+        3.4. Фактом, подтверждающим принятие Заказчиком условий настоящего Договора, является оплата Заказчиком Услуг в порядке и на условиях, определенных настоящим Договором (п.1 ст.408 Гражданского кодекса Республики Беларусь).<br>
+        3.5. Настоящий Договор, при условии соблюдения порядка его оплаты, считается заключенным в простой письменной форме (п. 2, п.3 ст.404 Гражданского кодекса Республики Беларусь).<br>
+        3.6. Данная Оферта является действительной в той редакции и на тех условиях, которые существовали на момент ее оплаты.</p>
+
+        <h4>4. Права и обязанности сторон</h4>
+        <p>4.1. Исполнитель осуществляет деятельность в соответствии с Гражданским кодексом и другими актами законодательства Республики Беларусь.<br>
+        4.2. Исполнитель имеет право получать от Заказчика устную и (или) письменную информацию, документы по вопросам, возникшим в ходе оказания Услуг;<br>
+        4.3. Исполнитель гарантирует Заказчику конфиденциальность информации, полученной в ходе оказания Услуг, а также неиспользование ее в своих интересах или интересах третьих лиц.</p>
+
+        <h4>5. Стоимость услуг и порядок расчетов</h4>
+        <p>5.1. Стоимость услуг, предоставляемых согласно данной публичной оферте, определяется исходя из выбранного Заказчиком вида услуг и его цены, информация о которых размещена на данном сайте.<br>
+        5.2. Оплачивая стоимость услуг, Заказчик подтверждает факт согласования стоимости консультации.<br>
+        5.3. Стоимость Услуг по настоящему Договору оплачивается Заказчиком на условиях 100% предоплаты, путем перечисления денежных средств с использованием системы платежей на данном сайте.<br>
+        5.4. В случае отсутствия на консультации без уважительной причины стоимость услуги не возвращается. При пропуске по уважительной причине и при предъявлении документа, выданного компетентным органом (в случае болезни и др.), Заказчик может перенести дату консультации в другое время, предварительно согласовав с Исполнителем время.<br>
+        5.5. Если Сторонам не удастся достигнуть соглашения по вопросу изменения даты, Заказчик вправе в одностороннем порядке отказаться от Договора. В указанном случае денежные средства, оплаченные Исполнителю в соответствии с Договором, подлежат возврату Заказчику не позднее 10 (десяти) рабочих дней с даты предоставления Заказчиком Исполнителю данных, необходимых для возврата (перечисления) денежных средств. Возврат денежных средств осуществляется на карту, с которой ранее была произведена оплата либо на расчетный счет Заказчика согласно реквизитам.</p>
+
+        <h4>6. Порядок сдачи-приемки оказанных услуг</h4>
+        <p>6.1. Оказание Услуг Заказчику не сопровождается составлением акта выполненных работ.<br>
+        6.2. Предоставление Услуг в рамках настоящего Договора подтверждается фактом получения консультации в рамках оказанных ему Услуг.</p>
+
+        <h4>7. Ответственность сторон</h4>
+        <p>7.1. За неисполнение, либо ненадлежащее исполнение своих обязательств по настоящему Договору виновная Сторона несет ответственность в соответствии с действующим законодательством Республики Беларусь, с учетом особенностей, установленных настоящим Договором.<br>
+        7.2. Срок действия договора и порядок его расторжения.<br>
+        7.3. Договор вступает в силу с момента внесения Заказчиком денежных средств с использованием системы платежей на данном сайте и действует до момента оказания Услуг.<br>
+        7.4. Заказчик безоговорочно соглашается с тем, что в случае получения Услуги по договору, он теряет право требовать от Исполнителя возврата сумм, уплаченных в счет оплаты Услуг.</p>
+
+        <h4>8. Прочие условия</h4>
+        <p>8.1. Стороны безоговорочно соглашаются с тем, что настоящий Договор заключен по месту нахождения Исполнителя, указанному в п.9.<br>
+        8.2. Стороны безоговорочно признают юридическую силу текста настоящего Договора.</p>
+
+        <h4>9. Реквизиты исполнителя</h4>
+        <p>Кузовлева Ольга Эрнстовна (самозанятая)<br>
+        УНП АВ6159133, зарегистрирован 104 Инспекцией Министерства по налогам и сборам Республики Беларусь по Московскому району 31.08.2023<br>
+        2200116, РБ, г. Минск, пр-т г-ты Правда, 22-40</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<footer>© Кузовлева Ольга Эрнстовна</footer>
+<a class="top" href="#top" aria-label="Наверх">↑</a>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('nav a[href^="#"]:not(.cta)'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  var secs=Object.keys(map).map(function(id){return document.getElementById(id);}).filter(Boolean);
+  function onScroll(){
+    var y=window.scrollY+80,cur=null;
+    secs.forEach(function(s){if(s.offsetTop<=y)cur=s.id;});
+    links.forEach(function(a){a.classList.toggle('active',cur&&a===map[cur]);});
+    var act=document.querySelector('nav a.active');
+    if(act&&act.scrollIntoView&&window.innerWidth<760){var c=act.parentNode;c.scrollTo({left:act.offsetLeft-20,behavior:'smooth'});}
+    document.querySelector('.top').classList.toggle('show',window.scrollY>600);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  // open the contract when navigating to #contract
+  function openContract(){if(location.hash==='#contract'){var d=document.querySelector('details.contract');if(d)d.open=true;}}
+  window.addEventListener('hashchange',openContract);openContract();
+  document.querySelector('nav a[href="#contract"]').addEventListener('click',function(){document.querySelector('details.contract').open=true;});
+})();
+</script>
 </body>
 </html>
